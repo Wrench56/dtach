@@ -75,6 +75,13 @@ Attach to an existing session.
 .B dtach
 attaches itself to the session specified by
 .IR <socket> .
+A
+.I <socket>
+of the form
+.BI fd: N
+uses the already connected socket on file descriptor
+.I N
+instead.
 After the attach is completed, the window size of the current terminal is sent
 to the master process, and a redraw is also requested.
 .TP

@@ -213,9 +213,14 @@ attach_main(int noerror)
 	fd_set readfds;
 	int s;
 
+	/* fd:N is an already connected socket where N is the fd number. */
+	if (strncmp(sockname, "fd:", 3) == 0)
+		s = atoi(sockname + 3);
 	/* Attempt to open the socket. Don't display an error if noerror is
 	** set. */
-	s = connect_socket(sockname);
+	else
+		s = connect_socket(sockname);
+
 	if (s < 0 && errno == ENAMETOOLONG)
 	{
 		char *slash = strrchr(sockname, '/');
