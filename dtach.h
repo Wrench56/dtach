@@ -114,6 +114,7 @@ enum
 	REDRAW_CTRL_L	= 2,
 	REDRAW_WINCH	= 3,
 	REDRAW_TSTP	= 4,
+	REDRAW_RESIZE	= 5,
 };
 
 /* The client to master protocol. */

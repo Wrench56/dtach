@@ -155,8 +155,9 @@ The valid methods are
 .IR none ,
 .IR ctrl_l ,
 .IR winch ,
+.IR tstp ,
 or
-.IR tstp .
+.IR resize .
 
 .I none
 disables redrawing completely,
@@ -168,6 +169,9 @@ forces a WINCH signal to be sent to the program, and
 .I tstp
 suspends and resumes the program. Use it for a program
 that sets up the terminal again when resumed to redraw content.
+.I resize
+briefly shrinks the window by a row before setting its real size. Use it for a
+program that ignores a WINCH signal when the size did not change.
 
 When creating a new session, the specified method is used as the default
 redraw method for the session. If not specified, the

@@ -465,7 +465,7 @@ client_activity(struct client *p)
 			}
 		}
 		/* Send a WINCH signal to the program. */
-		else if (method == REDRAW_WINCH)
+		else if (method == REDRAW_WINCH || method == REDRAW_RESIZE)
 		{
 			killpty(&the_pty, SIGWINCH);
 		}

@@ -121,6 +121,7 @@ usage()
 	       "\t\t   ctrl_l: Send a Ctrl L character to the program.\n"
 	       "\t\t    winch: Send a WINCH signal to the program.\n"
 	       "\t\t     tstp: Suspend and resume the program.\n"
+	       "\t\t   resize: Briefly change the window size.\n"
 	       "  -z\t\tDisable processing of the suspend key.\n"
 	       "\nReport any bugs to <" PACKAGE_BUGREPORT ">.\n",
 		PACKAGE_VERSION, __DATE__, __TIME__);
@@ -249,6 +250,8 @@ main(int argc, char **argv)
 					redraw_method = REDRAW_WINCH;
 				else if (strcmp(argv[0], "tstp") == 0)
 					redraw_method = REDRAW_TSTP;
+				else if (strcmp(argv[0], "resize") == 0)
+					redraw_method = REDRAW_RESIZE;
 				else
 				{
 					printf("%s: Invalid redraw method "

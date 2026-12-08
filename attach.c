@@ -295,6 +295,17 @@ attach_main(int noerror)
 	pkt.type = MSG_REDRAW;
 	pkt.len = redraw_method;
 	ioctl(0, TIOCGWINSZ, &pkt.u.ws);
+
+	/* Some programs only redraw when the size actually changed...
+	** A solution to make them redraw still, is to shrink it by one row,
+    ** wait until it is noticed, and then grow it back to original size. */
+	if (redraw_method == REDRAW_RESIZE && pkt.u.ws.ws_row > 1)
+	{
+		pkt.u.ws.ws_row--;
+		write_packet_or_fail(s, &pkt);
+		pkt.u.ws.ws_row++;
+		usleep(100000);
+	}
 	write_packet_or_fail(s, &pkt);
 
 	/* Wait for things to happen */
